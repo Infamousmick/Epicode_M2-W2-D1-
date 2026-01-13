@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="assets/style/style.css" />
+    <title>Esercizio M2 W2 D1</title>
+  </head>
+  <body>
+    <div class="containerEsercizio" id="esercizio1">
+      <h2 class="title">Esercizio 1</h2>
+      <label for="number1">Numero 1</label>
+      <input type="number" name="number1" id="number1" />
+      <label for="number2">Numero 2</label>
+      <input type="number" name="number2" id="number2" />
+      <button id="greatherButton">Calcola il più grande</button>
+      <p id="greatherNumber">Risultato:</p>
+    </div>
+
+    <div class="containerEsercizio" id="esercizio2">
+      <h2 class="title">Esercizio2</h2>
+      <label for="number3">Inserisci numero</label>
+      <input type="number" name="number3" id="number3" />
+      <button id="sizeButton">Quanto è grande il numero</button>
+      <p id="sizeResult">Risultato:</p>
+    </div>
+
+    <div class="containerEsercizio" id="esercizio3">
+      <h2 class="title">Esercizio 3</h2>
+      <button id="cicleButton">Ciclo da 0 a 10</button>
+      <p id="cicleResult">Risultato:</p>
+    </div>
+
+    <div class="containerEsercizio" id="esercizio4">
+      <h2 class="title">Esercizio 4</h2>
+      <button id="pariButton">Pari o dispari</button>
+      <div id="paragraphContainer">
+        <p>Risultato:</p>
+      </div>
+    </div>
+
+    <div class="containerEsercizio" id="esercizioExtra1">
+      <h2 class="title">Esercizio Extra 1</h2>
+      <label for="number4">Numero 1</label>
+      <input type="number" name="number4" id="number4" />
+      <label for="number5">Numero 2</label>
+      <input type="number" name="number5" id="number5" />
+      <button id="compareButton">Compara numero</button>
+      <p id="compareResult">Risultato:</p>
+    </div>
+
+    <div class="containerEsercizio" id="esercizioExtra2">
+      <h2 class="title">Esercizio Extra 2</h2>
+      <div class="productContainerAll">
+        <div class="productContainerSingle">
+          <label for="prodotto1"
+            >Cuffie Bluetooth <span id="price1">15€</span></label
+          >
+          <button
+            class="prodotto"
+            id="prodotto1"
+            value="price1"
+            onclick="aggiornaCarrello(this.value)"
+          >
+            Aggiungi
+          </button>
+        </div>
+        <div class="productContainerSingle">
+          <label for="prodotto1"
+            >Pellicola Vetro <span id="price2">10€</span></label
+          >
+          <button
+            class="prodotto"
+            id="prodotto2"
+            value="price2"
+            onclick="aggiornaCarrello(this.value)"
+          >
+            Aggiungi
+          </button>
+        </div>
+        <div class="productContainerSingle">
+          <label for="prodotto1"
+            >Caricatore USB-C <span id="price3">20€</span></label
+          >
+          <button
+            class="prodotto"
+            id="prodotto3"
+            value="price3"
+            onclick="aggiornaCarrello(this.value)"
+          >
+            Aggiungi
+          </button>
+        </div>
+        <div class="productContainerSingle">
+          <label for="prodotto1">Cover <span id="price4">6€</span></label>
+          <button
+            class="prodotto"
+            id="prodotto4"
+            value="price4"
+            onclick="aggiornaCarrello(this.value)"
+          >
+            Aggiungi
+          </button>
+        </div>
+      </div>
+      <div class="goTohop">
+        <p class="saldoCorrente">
+          Hai nel carrello: <span id="saldoCorrente">0€</span>
+        </p>
+        <button id="carrelloButton" onclick="acquista()">
+          Vai all'acquisto
+        </button>
+        <button id="carrelloButton" onclick="cancella()">
+          Cancella carrello
+        </button>
+      </div>
+      <p id="carrelloResult">Risultato:</p>
+    </div>
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+span {
+    font-weight: 700;
+}
+
+label,
+input {
+    display: inline-block;
+}
+
+.paragraphGreen {
+    color: green
+}
+
+.paragraphRed {
+    color: red
+}
+
+.containerEsercizio {
+    width: 300px;
+    margin: 10px 0 0 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid gold;
+    background-color: rgba(241, 220, 98, 0.675);
+    box-shadow: 8px 8px 6px rgba(165, 154, 66, 0.675);
+    border-radius: 18px;
+    gap: 10px;
+}
+
+.productContainerAll {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+
+}
+
+.prodotto, .productContainerSingle {
+    font-size: 0.9em;
+}
+
+.productContainerSingle {
+    width: 120px;
+    padding: 5px;
+    border: 2px solid rgb(46, 175, 255);
+    background-color: rgba(120, 186, 226, 0.529);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.goTohop p, .goTohop button {
+    display: inline-block;
+}
