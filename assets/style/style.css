@@ -3,7 +3,19 @@
     padding: 0;
 }
 
-span, .paragraphGreen, .paragraphPink, .paragraphRed, .paragraphSky {
+button {
+    border-color: rgb(78, 255, 205);
+    background-color: rgba(126, 240, 208, 0.408);
+    font-size: 0.75em;
+    padding: 2px;
+    border-radius: 8px;
+}
+
+span,
+.paragraphGreen,
+.paragraphPink,
+.paragraphRed,
+.paragraphSky {
     font-weight: 700;
 }
 
@@ -13,19 +25,19 @@ input {
 }
 
 .paragraphGreen {
-    color: rgb(81, 238, 81)
+    color: rgb(81, 238, 81);
 }
 
 .paragraphRed {
-    color: rgb(245, 74, 74)
+    color: rgb(245, 74, 74);
 }
 
 .paragraphSky {
-    color: rgb(67, 194, 245)
+    color: rgb(67, 194, 245);
 }
 
 .paragraphPink {
-    color: rgb(242, 128, 147)
+    color: rgb(242, 128, 147);
 }
 
 .containerEsercizio {
@@ -47,10 +59,10 @@ input {
     flex-wrap: wrap;
     gap: 10px;
     justify-content: space-between;
-
 }
 
-.prodotto, .productContainerSingle {
+.prodotto,
+.productContainerSingle {
     font-size: 0.9em;
 }
 
@@ -64,10 +76,10 @@ input {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
 }
 
-.goTohop p, .goTohop button {
+.goTohop p,
+.goTohop button {
     display: inline-block;
 }
 
