@@ -297,35 +297,40 @@ function checkGender() {
 /* ESERCIZIO EXTRA 5
   Scrivi un algoritmo che iteri i numeri da 1 a 100, stampandoli in console. Se un valore tuttavia è multiplo di 3 (operatore modulo!), stampa al suo posto la parola "Fizz" e se il numero è multiplo di 5, stampa "Buzz". Se le condizioni si verificano entrambe, stampa "FizzBuzz".
 */
-
-let frizzBuzzResult = document.getElementById("frizzBuzzResult");
-
-let newText;
-let textOutput;
-let frizzBuzzParagraph;
-const MAXNUMBER = 100;
-for (i = 1; i <= 100; i++) {
-  if (i % 3 === 0 && i % 5 === 0) {
-    frizzBuzzParagraph = document.createElement("p");
-    frizzBuzzParagraph.style.whiteSpace = "pre-wrap";
-    textOutput = `FrizzBuzz per il n°${i}\n`;
-    frizzBuzzParagraph.classList.add("paragraphPink");
-  } else if (i % 5 === 0) {
-    frizzBuzzParagraph = document.createElement("p");
-    frizzBuzzParagraph.style.whiteSpace = "pre-wrap";
-    textOutput = `Buzz per il n°${i}\n`;
-    frizzBuzzParagraph.classList.add("paragraphSky");
-  } else if (i % 3 === 0) {
-    frizzBuzzParagraph = document.createElement("p");
-    frizzBuzzParagraph.style.whiteSpace = "pre-wrap";
-    textOutput = `Frizz per il n°${i}\n`;
-    frizzBuzzParagraph.classList.add("paragraphGreen");
-  } else {
-    frizzBuzzParagraph = document.createElement("p");
-    frizzBuzzParagraph.style.whiteSpace = "pre-wrap";
-    textOutput = `N°${i}\n`;
+function frizzBuzz() {
+  let frizzBuzzResult = document.getElementById("frizzBuzzResult");
+  Object.assign(frizzBuzzResult.style, {
+    backgroundColor: "rgba(255, 255, 255, 0.434)",
+    padding: "10px",
+    borderRadius: "12px",
+  });
+  let newText;
+  let textOutput;
+  let frizzBuzzParagraph;
+  const MAXNUMBER = 100;
+  for (i = 1; i <= 100; i++) {
+    if (i % 3 === 0 && i % 5 === 0) {
+      frizzBuzzParagraph = document.createElement("p");
+      frizzBuzzParagraph.style.whiteSpace = "pre-wrap";
+      textOutput = `FrizzBuzz per il n°${i}\n`;
+      frizzBuzzParagraph.classList.add("paragraphPink");
+    } else if (i % 5 === 0) {
+      frizzBuzzParagraph = document.createElement("p");
+      frizzBuzzParagraph.style.whiteSpace = "pre-wrap";
+      textOutput = `Buzz per il n°${i}\n`;
+      frizzBuzzParagraph.classList.add("paragraphSky");
+    } else if (i % 3 === 0) {
+      frizzBuzzParagraph = document.createElement("p");
+      frizzBuzzParagraph.style.whiteSpace = "pre-wrap";
+      textOutput = `Frizz per il n°${i}\n`;
+      frizzBuzzParagraph.classList.add("paragraphGreen");
+    } else {
+      frizzBuzzParagraph = document.createElement("p");
+      frizzBuzzParagraph.style.whiteSpace = "pre-wrap";
+      textOutput = `N°${i}\n`;
+    }
+    newText = document.createTextNode(textOutput);
+    frizzBuzzResult.appendChild(frizzBuzzParagraph);
+    frizzBuzzParagraph.appendChild(newText);
   }
-  newText = document.createTextNode(textOutput);
-  frizzBuzzResult.appendChild(frizzBuzzParagraph);
-  frizzBuzzParagraph.appendChild(newText);
 }
