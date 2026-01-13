@@ -170,6 +170,7 @@ let totalShoppingCart = parseInt(
   document.getElementById("saldoCorrente").textContent
 );
 let totalShoppingCartElement = document.getElementById("saldoCorrente");
+totalShoppingCartElement.style.whiteSpace = "pre-wrap";
 
 function aggiornaCarrello(price) {
   let priceInput = parseInt(document.getElementById(price).textContent);
@@ -187,7 +188,7 @@ function acquista() {
     );
   } else if (totalShoppingCart <= 50) {
     newText = document.createTextNode(
-      `Costo spedizione di 10€. Raggiungi 50€ per avere spedizione gratuita`
+      `Costo spedizione di 10€. Raggiungi 50€ per avere spedizione gratuita.\nIl tuo carrello è a  ${totalShoppingCart}€`
     );
   } else {
     newText = document.createTextNode(
@@ -208,7 +209,47 @@ function cancella() {
 */
 
 /* SCRIVI QUI LA TUA RISPOSTA */
+const SCONTO = 1 - 0.2;
+let totalShoppingCartSconto = parseInt(
+  document.getElementById("saldoCorrenteSconto").textContent
+);
+let totalShoppingCartScontoElement = document.getElementById(
+  "saldoCorrenteSconto"
+);
+totalShoppingCartScontoElement.style.whiteSpace = "pre-wrap";
 
+function aggiornaCarrelloSconto(price) {
+  let priceInput = parseInt(document.getElementById(price).textContent);
+  totalShoppingCartSconto += priceInput;
+  prezzoFinaleScontato = (totalShoppingCartSconto * SCONTO).toFixed(1);
+  console.log(priceInput);
+
+  totalShoppingCartScontoElement.textContent =
+    totalShoppingCartSconto + `€ scontato a ${prezzoFinaleScontato}€`;
+}
+
+function acquistaSconto() {
+  totalShoppingCartScontoElement.textContent = "";
+  if (prezzoFinaleScontato === 0) {
+    newText = document.createTextNode(
+      `Carrello vuoto! Aggiungi qualche prodotto`
+    );
+  } else if (prezzoFinaleScontato <= 50) {
+    newText = document.createTextNode(
+      `Costo spedizione di 10€. Raggiungi 50€ (a prezzo scontato) per avere spedizione gratuita.\nIl tuo carrello è a  ${prezzoFinaleScontato}€ scontato `
+    );
+  } else {
+    newText = document.createTextNode(
+      `Hai raggiunto ${prezzoFinaleScontato}€ scontato.\nHai diritto alla spedizione gratuita`
+    );
+  }
+  totalShoppingCartScontoElement.appendChild(newText);
+}
+
+function cancellaSconto() {
+  totalShoppingCartSconto = 0;
+  totalShoppingCartScontoElement.textContent = "0€";
+}
 /*  ESERCIZIO EXTRA 4
   Usa un operatore ternaio per assegnare ad una variabile chiamata "gender" i valori "male" o "female".
   La scelta deve essere basata sul valore di un'altra variabile booleana chiamata isMale.
@@ -216,7 +257,75 @@ function cancella() {
 */
 
 /* SCRIVI QUI LA TUA RISPOSTA */
+function checkGender() {
+  let radioElement = document.querySelector(
+    'input[name="genere"]:checked'
+  ).value;
+  let isMale;
+  let textOutput;
+  let gender;
+  let resultGender = document.getElementById("resultGenderContainer");
+  resultGender.textContent = "";
+  Object.assign(resultGender.style, {
+    backgroundColor: "rgba(255, 255, 255, 0.434)",
+    padding: "10px",
+    borderRadius: "12px",
+  });
+
+  if (radioElement === "M") {
+    isMale = true;
+    textOutput = "Sei maschio. ";
+    resultGender.classList.remove("paragraphPink");
+    resultGender.classList.add("paragraphSky");
+  } else {
+    isMale = false;
+    textOutput = "Sei femmina. ";
+    resultGender.classList.remove("paragraphSky");
+    resultGender.classList.add("paragraphPink");
+  }
+
+  if (isMale === true) {
+    gender = "male";
+  } else {
+    gender = "female";
+  }
+  textOutput += `Il tuo sesso è "${gender}"`;
+  newText = document.createTextNode(textOutput);
+  resultGender.appendChild(newText);
+}
 
 /* ESERCIZIO EXTRA 5
   Scrivi un algoritmo che iteri i numeri da 1 a 100, stampandoli in console. Se un valore tuttavia è multiplo di 3 (operatore modulo!), stampa al suo posto la parola "Fizz" e se il numero è multiplo di 5, stampa "Buzz". Se le condizioni si verificano entrambe, stampa "FizzBuzz".
 */
+
+let frizzBuzzResult = document.getElementById("frizzBuzzResult");
+
+let newText;
+let textOutput;
+let frizzBuzzParagraph;
+const MAXNUMBER = 100;
+for (i = 1; i <= 100; i++) {
+  if (i % 3 === 0 && i % 5 === 0) {
+    frizzBuzzParagraph = document.createElement("p");
+    frizzBuzzParagraph.style.whiteSpace = "pre-wrap";
+    textOutput = `FrizzBuzz per il n°${i}\n`;
+    frizzBuzzParagraph.classList.add("paragraphPink");
+  } else if (i % 5 === 0) {
+    frizzBuzzParagraph = document.createElement("p");
+    frizzBuzzParagraph.style.whiteSpace = "pre-wrap";
+    textOutput = `Buzz per il n°${i}\n`;
+    frizzBuzzParagraph.classList.add("paragraphSky");
+  } else if (i % 3 === 0) {
+    frizzBuzzParagraph = document.createElement("p");
+    frizzBuzzParagraph.style.whiteSpace = "pre-wrap";
+    textOutput = `Frizz per il n°${i}\n`;
+    frizzBuzzParagraph.classList.add("paragraphGreen");
+  } else {
+    frizzBuzzParagraph = document.createElement("p");
+    frizzBuzzParagraph.style.whiteSpace = "pre-wrap";
+    textOutput = `N°${i}\n`;
+  }
+  newText = document.createTextNode(textOutput);
+  frizzBuzzResult.appendChild(frizzBuzzParagraph);
+  frizzBuzzParagraph.appendChild(newText);
+}

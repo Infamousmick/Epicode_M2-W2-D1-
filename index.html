@@ -66,7 +66,7 @@
           </button>
         </div>
         <div class="productContainerSingle">
-          <label for="prodotto1"
+          <label for="prodotto2"
             >Pellicola Vetro <span id="price2">10€</span></label
           >
           <button
@@ -79,7 +79,7 @@
           </button>
         </div>
         <div class="productContainerSingle">
-          <label for="prodotto1"
+          <label for="prodotto3"
             >Caricatore USB-C <span id="price3">20€</span></label
           >
           <button
@@ -92,7 +92,7 @@
           </button>
         </div>
         <div class="productContainerSingle">
-          <label for="prodotto1">Cover <span id="price4">6€</span></label>
+          <label for="prodotto4">Cover <span id="price4">6€</span></label>
           <button
             class="prodotto"
             id="prodotto4"
@@ -115,6 +115,96 @@
         </button>
       </div>
       <p id="carrelloResult">Risultato:</p>
+    </div>
+
+    <div class="containerEsercizio" id="esercizioExtra3">
+      <h2 class="title">Esercizio Extra 3</h2>
+      <h3>Sconto del 20%</h3>
+      <div class="productContainerAll">
+        <div class="productContainerSingle">
+          <label for="prodotto1"
+            >Cuffie Bluetooth <span id="price5">15€</span></label
+          >
+          <button
+            class="prodotto"
+            id="prodotto5"
+            value="price5"
+            onclick="aggiornaCarrelloSconto(this.value)"
+          >
+            Aggiungi
+          </button>
+        </div>
+        <div class="productContainerSingle">
+          <label for="prodotto6"
+            >Pellicola Vetro <span id="price6">10€</span></label
+          >
+          <button
+            class="prodotto"
+            id="prodotto6"
+            value="price6"
+            onclick="aggiornaCarrelloSconto(this.value)"
+          >
+            Aggiungi
+          </button>
+        </div>
+        <div class="productContainerSingle">
+          <label for="prodotto7"
+            >Caricatore USB-C <span id="price7">20€</span></label
+          >
+          <button
+            class="prodotto"
+            id="prodotto7"
+            value="price7"
+            onclick="aggiornaCarrelloSconto(this.value)"
+          >
+            Aggiungi
+          </button>
+        </div>
+        <div class="productContainerSingle">
+          <label for="prodotto8">Cover <span id="price8">6€</span></label>
+          <button
+            class="prodotto"
+            id="prodotto8"
+            value="price8"
+            onclick="aggiornaCarrelloSconto(this.value)"
+          >
+            Aggiungi
+          </button>
+        </div>
+      </div>
+      <div class="goTohop">
+        <p class="saldoCorrenteSconto">
+          Hai nel carrello: <span id="saldoCorrenteSconto">0€</span>
+        </p>
+        <button id="carrelloScontoButton" onclick="acquistaSconto()">
+          Vai all'acquisto
+        </button>
+        <button id="carrelloScontoButton" onclick="cancellaSconto()">
+          Cancella carrello
+        </button>
+      </div>
+      <p id="carrelloScontoResult">Risultato:</p>
+    </div>
+
+    <div class="containerEsercizio" id="esercizioExtra4">
+      <h2 class="title">Esercizio Extra 4</h2>
+      <div class="radioContainer">
+        <input type="radio" id="maschio" name="genere" value="M" checked />
+        <label for="maschio">Maschio</label>
+
+        <input type="radio" id="femmina" name="genere" value="F" />
+        <label for="femmina">Femmina</label>
+      </div>
+      <button id="genderCheck" onclick="checkGender()">Genere</button>
+      <p>Risultato:</p>
+      <div id="resultGenderContainer"></div>
+    </div>
+
+    <div class="containerEsercizio" id="esercizioExtra5">
+      <h2 class="title">Esercizio Extra 5</h2>
+      <button id="frizzBuzzButton">Stampa numeri</button>
+      <p>Risultato:</p>
+      <div id="frizzBuzzResult"></div>
     </div>
     <script src="assets/js/script.js"></script>
   </body>

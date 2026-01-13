@@ -3,7 +3,7 @@
     padding: 0;
 }
 
-span {
+span, .paragraphGreen, .paragraphPink, .paragraphRed, .paragraphSky {
     font-weight: 700;
 }
 
@@ -13,11 +13,19 @@ input {
 }
 
 .paragraphGreen {
-    color: green
+    color: rgb(81, 238, 81)
 }
 
 .paragraphRed {
-    color: red
+    color: rgb(245, 74, 74)
+}
+
+.paragraphSky {
+    color: rgb(67, 194, 245)
+}
+
+.paragraphPink {
+    color: rgb(242, 128, 147)
 }
 
 .containerEsercizio {
@@ -61,4 +69,10 @@ input {
 
 .goTohop p, .goTohop button {
     display: inline-block;
+}
+
+#resultGenderContainer {
+    /* background-color: rgba(255, 255, 255, 0.434);
+    padding: 10px;
+    border-radius: 12px; */
 }
